@@ -1,0 +1,20 @@
+# .deb Packages
+*.deb
+
+# Source packages
+*.dsc
+*.orig.tar.gz
+*.debian.tar.xz
+
+# Downloaded / extracted upstream release artifacts
+minikube-linux-*/
+minikube-linux-*.sha256
+minikube-[0-9]*/
+/completions/
+/usr/
+/DEBIAN/
+/t/
+.minikube_release_name
+
+.idea/*
+.DS_Store

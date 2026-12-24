@@ -1,0 +1,13 @@
+minikube (FULL_VERSION) stable; urgency=low
+
+  ## v1.39.0 (2026-09-01)
+
+  - Kubernetes v1.36 and v1.37 support (default v1.37.0).
+  - The default container runtime is now containerd.
+  - New Traefik Helm-based ingress addon; Helm 4 in the guest.
+  - Configurable DNS servers for VM drivers, a --mdns flag, and
+    deterministic MAC addresses for VM drivers.
+  - Preloads now download from GitHub first, with GCS as the fallback.
+
+  The complete upstream changelog lives at
+  https://github.com/kubernetes/minikube/blob/master/CHANGELOG.md

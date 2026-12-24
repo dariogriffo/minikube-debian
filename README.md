@@ -1,0 +1,119 @@
+![GitHub Downloads (all assets, all releases)](https://img.shields.io/github/downloads/dariogriffo/minikube-debian/total)
+![GitHub Downloads (all assets, latest release)](https://img.shields.io/github/downloads/dariogriffo/minikube-debian/latest/total)
+![GitHub Release](https://img.shields.io/github/v/release/dariogriffo/minikube-debian)
+![GitHub Release Date](https://img.shields.io/github/release-date/dariogriffo/minikube-debian)
+
+<h1>
+   <p align="center">
+     <a href="https://minikube.sigs.k8s.io/"><img src="https://github.com/dariogriffo/minikube-debian/blob/main/minikube-logo.svg" alt="minikube Logo" width="128" style="margin-right: 20px"></a>
+     <a href="https://www.debian.org/"><img src="https://github.com/dariogriffo/minikube-debian/blob/main/debian-logo.png" alt="Debian Logo" width="104" style="margin-left: 20px"></a>
+     <br>minikube for Debian
+   </p>
+</h1>
+<p align="center">
+ minikube runs a local Kubernetes cluster on your machine, in a container or a virtual machine.
+</p>
+
+# minikube for Debian
+
+This repository contains build scripts to produce the _unofficial_ Debian packages
+(.deb) for [minikube](https://github.com/kubernetes/minikube/), hosted at
+[deb.griffo.io](https://deb.griffo.io)
+
+Currently supported distros are:
+- Debian Bookworm (v12), Trixie (v13), Forky (v14), Sid
+- Ubuntu Jammy (22.04), Noble (24.04), Questing (25.10), Resolute (26.04), Stonking (26.10)
+
+Supported architectures:
+- amd64 (x86_64) - All distributions
+- arm64 (aarch64) - All distributions
+- ppc64el (POWER, little endian) - All distributions
+- s390x (IBM Z) - All distributions
+
+Upstream publishes no i386, armel, armhf, riscv64 or loong64 Linux packages, so
+those architectures are not available.
+
+The package is the same as upstream's own `minikube_<version>-0_<arch>.deb`:
+package name `minikube`, the binary at `/usr/bin/minikube` (upstream's
+release binary, checked against its `.sha256`), plus bash, zsh and fish
+completions. If you installed upstream's .deb, `apt` upgrades it in place
+(`<version>-1~griffo` sorts above upstream's `<version>-0`). Debian and Ubuntu
+don't package minikube. Ubuntu's `fish-common` ships an older `minikube.fish`
+completion; this package's completion lives in fish's `vendor_completions.d`,
+which takes precedence, so the two never collide.
+
+Dependencies: `ca-certificates` (minikube downloads its images and the
+Kubernetes binaries over HTTPS), and on amd64 `libc6 (>= 2.14)` (the amd64
+binary links glibc; the other architectures are static). A driver is needed
+and is only suggested, so pick one: `docker.io` (or `docker-ce`) or `podman`
+for the container drivers, `libvirt-daemon-system` + `libvirt-clients` +
+`qemu-system` for kvm2, `qemu-system` for qemu. `xdg-utils` lets
+`minikube dashboard` and `minikube service` open your browser. Upstream's .deb
+recommends `virtualbox`, which Debian doesn't ship in main; it is not
+suggested here.
+
+> ℹ️ **Updates come through apt.** minikube still checks GitHub for new
+> releases and prints "minikube X is available! Download it: ...". Hide the
+> notice with `minikube config set WantUpdateNotification false` (or
+> `MINIKUBE_WANTUPDATENOTIFICATION=false`). minikube never replaces its own
+> binary.
+
+This is an unofficial community project to provide a package that's easy to
+install on Debian. If you're looking for the minikube source code, see
+[minikube](https://github.com/kubernetes/minikube/).
+
+## Install/Update
+
+📖 **Step-by-step install guide:** [Debian](https://deb.griffo.io/install-latest-minikube-in-debian.html) · [Ubuntu](https://deb.griffo.io/install-latest-minikube-in-ubuntu.html)
+
+### The Debian way
+
+> ⚠️ **apt access requires a yearly subscription**
+> ([deb.griffo.io](https://deb.griffo.io)). To use this tool for free, download
+> the .deb from the [Releases](https://github.com/dariogriffo/minikube-debian/releases) page
+> and install it manually (see below).
+
+```sh
+sudo install -d -m 0755 /etc/apt/keyrings
+curl -fsSL https://deb.griffo.io/EA0F721D231FDD3A0A17B9AC7808B4DD62C41256.asc | sudo gpg --dearmor --yes -o /etc/apt/keyrings/deb.griffo.io.gpg
+echo "deb [signed-by=/etc/apt/keyrings/deb.griffo.io.gpg] https://deb.griffo.io/apt $(lsb_release -sc 2>/dev/null) main" | sudo tee /etc/apt/sources.list.d/deb.griffo.io.list
+sudo apt update
+sudo apt install -y minikube
+```
+
+### Manual Installation
+
+1. Download the .deb package for your architecture from
+   the [Releases](https://github.com/dariogriffo/minikube-debian/releases) page.
+2. Install the downloaded .deb package.
+
+```sh
+sudo apt install ./<filename>.deb
+```
+## Updating
+
+To update to a new version, just follow any of the installation methods above. There's no need to uninstall the old version; it will be updated correctly.
+
+## Building
+
+### Build for single architecture
+```sh
+./build.sh <minikube_version> <build_version> <architecture>
+# Example: ./build.sh 1.39.0 1 arm64
+```
+
+### Build for all architectures
+```sh
+./build.sh <minikube_version> <build_version> all
+# Example: ./build.sh 1.39.0 1 all
+```
+
+## Roadmap
+
+- [x] Produce a .deb package on GitHub Releases
+- [x] Set up a debian mirror for easier updates
+- [x] Multi-architecture support (amd64, arm64, ppc64el, s390x)
+
+## Disclaimer
+
+- This repo is not open for issues related to minikube. This repo is only for _unofficial_ Debian packaging.

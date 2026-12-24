@@ -1,0 +1,26 @@
+Source: minikube
+Section: admin
+Priority: optional
+Maintainer: Dario Griffo <dariogriffo@gmail.com>
+Homepage: https://minikube.sigs.k8s.io/
+Package: minikube
+Version: minikube_VERSION-BUILD_VERSION~griffo
+Architecture: SUPPORTED_ARCHITECTURES
+Depends: MINIKUBE_DEPENDS
+Suggests: docker.io | docker-ce | podman, libvirt-daemon-system, libvirt-clients, qemu-system, xdg-utils
+Description: run Kubernetes locally
+ minikube runs a local Kubernetes cluster on your machine, for learning,
+ development and testing. It starts a single-node or multi-node cluster
+ inside a container (docker or podman driver) or a virtual machine (kvm2 or
+ qemu driver), supports the docker, containerd and cri-o runtimes, and ships
+ addons such as the dashboard, ingress, metrics-server and a local registry.
+ "minikube kubectl --" runs a kubectl that matches the cluster version.
+ .
+ A driver is required: install docker.io (or docker-ce) or podman for the
+ container drivers, or libvirt-daemon-system and qemu-system for the kvm2
+ and qemu drivers. On first start minikube downloads its base image and the
+ Kubernetes binaries.
+ .
+ Upgrades come through apt. minikube still prints a notice when a newer
+ release exists; run "minikube config set WantUpdateNotification false" to
+ hide it.
